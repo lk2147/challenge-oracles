@@ -56,10 +56,10 @@ contract WhitelistOracle {
     ///////////////////
 
     /**
-    * @notice Transfers ownership of the WhitelistOracle contract to a new address (only contract owner)
-    * @dev Updates the owner address. The previous owner loses administrative privileges.
-    * @param newOwner The address that will become the new owner of the WhitelistOracle contract
-    */
+     * @notice Transfers ownership of the WhitelistOracle contract to a new address (only contract owner)
+     * @dev Updates the owner address. The previous owner loses administrative privileges.
+     * @param newOwner The address that will become the new owner of the WhitelistOracle contract
+     */
     function transferOwnership(address newOwner) external onlyOwner {
         require(newOwner != address(0), "Invalid owner");
         owner = newOwner;

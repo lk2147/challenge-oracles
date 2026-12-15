@@ -72,9 +72,7 @@ export default deployScript(
       args: [FRONTEND_ADDRESS],
       account: deployer,
     });
-    console.log(
-      `WhitelistOracle ownership transferred to: ${FRONTEND_ADDRESS}`
-    );
+    console.log(`WhitelistOracle ownership transferred to: ${FRONTEND_ADDRESS}`);
 
     console.log("WhitelistOracle contract deployed and configured successfully!");
   },

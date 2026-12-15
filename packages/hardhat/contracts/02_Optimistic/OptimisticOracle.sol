@@ -183,7 +183,7 @@ contract OptimisticOracle {
         if (address(0) == assertion.asserter) revert AssertionNotFound();
 
         if (address(0) != assertion.proposer) revert AssertionProposed();
-        if (block.timestamp < assertion.startTime ||  assertion.endTime < block.timestamp) revert InvalidTime();
+        if (block.timestamp < assertion.startTime || assertion.endTime < block.timestamp) revert InvalidTime();
         if (msg.value != assertion.bond) revert InvalidValue();
 
         address proposer = msg.sender;
@@ -233,7 +233,7 @@ contract OptimisticOracle {
 
         uint256 amount = assertion.reward + assertion.bond;
         address proposer = assertion.proposer;
-        (bool proposerSent, ) = payable(proposer).call{value: amount}("");
+        (bool proposerSent, ) = payable(proposer).call{ value: amount }("");
         if (!proposerSent) revert TransferFailed();
 
         emit RewardClaimed(assertionId, proposer, amount);
@@ -253,13 +253,13 @@ contract OptimisticOracle {
         if (assertion.claimed) revert AlreadyClaimed();
 
         assertion.claimed = true;
-        
-        (bool deciderSent, ) = payable(decider).call{value: assertion.bond}("");
+
+        (bool deciderSent, ) = payable(decider).call{ value: assertion.bond }("");
         if (!deciderSent) revert TransferFailed();
 
         uint256 amount = assertion.reward + assertion.bond;
         address winner = assertion.winner;
-        (bool winnerSent, ) = payable(winner).call{value: amount}("");
+        (bool winnerSent, ) = payable(winner).call{ value: amount }("");
         if (!winnerSent) revert TransferFailed();
 
         emit RewardClaimed(assertionId, winner, amount);
@@ -280,7 +280,7 @@ contract OptimisticOracle {
         assertion.claimed = true;
         address asserter = assertion.asserter;
         uint256 refund = assertion.reward;
-        (bool refundSuccess, ) = payable(asserter).call{value: refund}("");
+        (bool refundSuccess, ) = payable(asserter).call{ value: refund }("");
         if (!refundSuccess) revert TransferFailed();
 
         emit RefundClaimed(assertionId, asserter, refund);
@@ -299,9 +299,7 @@ contract OptimisticOracle {
         if (address(0) != assertion.winner) revert AlreadySettled();
 
         assertion.resolvedOutcome = resolvedOutcome;
-        assertion.winner = (resolvedOutcome == assertion.proposedOutcome)
-            ? assertion.proposer
-            : assertion.disputer;
+        assertion.winner = (resolvedOutcome == assertion.proposedOutcome) ? assertion.proposer : assertion.disputer;
 
         emit AssertionSettled(assertionId, resolvedOutcome, assertion.winner);
     }
